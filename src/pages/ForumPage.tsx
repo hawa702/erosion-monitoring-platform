@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Flag, Heart, MessageSquarePlus, Send, ShieldAlert } from 'lucide-react';
-import { useGizc } from '../context/GizcContext';
+import { useErosmon } from '../context/ErosmonContext';
 import { canRolePerform } from '../utils/calculations';
 import { ROLES_META } from '../data/seedData';
 
-const CATEGORIES = ['Toutes', 'Général & Sandwatch', 'Diogué', 'Diembering', 'Gnikine', 'Bargny'];
+const CATEGORIES = ['Toutes', 'Général', 'Plage Azur', 'Baie des Palmiers', 'Pointe Corail', 'Anse Urbaine'];
 
 export const ForumPage: React.FC = () => {
-  const { forum, role, addForumMessage, likeForumMessage, reportForumMessage } = useGizc();
+  const { forum, role, addForumMessage, likeForumMessage, reportForumMessage } = useErosmon();
   const [categoryFilter, setCategoryFilter] = useState('Toutes');
-  const [newCat, setNewCat] = useState('Diogué');
+  const [newCat, setNewCat] = useState('Plage Azur');
   const [newTitle, setNewTitle] = useState('');
   const [newText, setNewText] = useState('');
 
@@ -26,7 +26,7 @@ export const ForumPage: React.FC = () => {
     if (!canWrite || !newTitle.trim() || !newText.trim()) return;
     addForumMessage({
       categorie: newCat,
-      auteur: roleMeta?.actorExample || 'Membre GIZC',
+      auteur: roleMeta?.actorExample || 'Membre EROSMON',
       roleLabel: roleMeta?.label || role,
       titre: newTitle,
       texte: newText,
@@ -43,10 +43,10 @@ export const ForumPage: React.FC = () => {
             Communauté littorale &amp; Modération (Section 8)
           </span>
           <h1 className="font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            Forum participatif GIZC
+            Forum participatif EROSMON
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Tout le monde peut lire ; les inscrits validés peuvent publier ; Alimentaire-Solidaire modère.
+            Tout le monde peut lire ; les inscrits validés peuvent publier ; Hawa Developper modère.
           </p>
         </div>
       </div>

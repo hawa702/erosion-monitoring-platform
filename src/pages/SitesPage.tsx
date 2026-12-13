@@ -29,7 +29,7 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
-import { useGizc } from '../context/GizcContext';
+import { useErosmon } from '../context/ErosmonContext';
 import { PiquetsDiagram } from '../components/PiquetsDiagram';
 import {
   calcHauteurMoyenneEpi,
@@ -45,7 +45,7 @@ const CURVE_COLORS = ['#0284c7', '#f59e0b', '#10b981', '#8b5cf6', '#ef4444', '#e
 export const SitesPage: React.FC = () => {
   const { siteId } = useParams();
   const navigate = useNavigate();
-  const { sites, ouvrages, releves, events, photos, weather, role } = useGizc();
+  const { sites, ouvrages, releves, events, photos, weather, role } = useErosmon();
 
   const currentSite = sites.find((s) => s.id === siteId) || sites[0];
   const siteEpis = useMemo(
@@ -277,7 +277,7 @@ export const SitesPage: React.FC = () => {
           {[
             { id: 'graphiques', label: '7 Piquets & 4 Graphiques', icon: Layers },
             { id: 'ouvrages', label: `Historique des ouvrages (${siteEpis.length})`, icon: History },
-            { id: 'meteo_events', label: `Météo IRD & Événements (${siteEvents.length})`, icon: Wind },
+            { id: 'meteo_events', label: `Météo & Événements (${siteEvents.length})`, icon: Wind },
             { id: 'photos', label: `Photos Sol & Drone (${sitePhotos.length})`, icon: Camera },
           ].map((t) => {
             const Icon = t.icon;
@@ -520,7 +520,7 @@ export const SitesPage: React.FC = () => {
                       3. Profil complet du site d&apos;Ouest en Est (Piquets 4-5-2-6-7 de chaque épi)
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Reproduit la vue d&apos;ensemble de la Figure 3 : à Diogué, de l&apos;épi n° 8 (Ouest) jusqu&apos;à l&apos;épi n° 1 (Est).
+                      Vue d&apos;ensemble : à Plage Azur, de l&apos;épi n° 8 (Ouest) jusqu&apos;à l&apos;épi n° 1 (Est).
                     </p>
                   </div>
                 </div>
@@ -643,14 +643,14 @@ export const SitesPage: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 3: Météo IRD & Événements / Entretiens */}
+      {/* TAB 3: Météo & Événements / Entretiens */}
       {activeTab === 'meteo_events' && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="lg:col-span-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-display text-base font-bold text-slate-900">
-                  Frise Météo — Vent (Station IRD Diembering)
+                  Frise Météo — Vent (Station météo Démo)
                 </h3>
                 <p className="text-xs text-slate-500">
                   {currentSite.stationMeteo || 'Données météo publiques associées'}

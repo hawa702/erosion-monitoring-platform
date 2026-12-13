@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { EmptyReason, PiquetReading } from '../types/gizc';
+import { EmptyReason, PiquetReading } from '../types/erosmon';
 
 interface PiquetsDiagramProps {
   values: PiquetReading[];
@@ -39,7 +39,7 @@ export const PiquetsDiagram: React.FC<PiquetsDiagramProps> = ({
       <div className="flex items-center justify-between px-4 pt-3 text-[11px] font-semibold text-slate-600">
         <span className="flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-amber-500" />
-          Protocole des 7 piquets (Disposition P. Chevalier)
+          Protocole des 7 piquets (Disposition standard)
         </span>
         <span className="font-mono-num text-slate-500">Ouest ⟷ Est (~60 m)</span>
       </div>

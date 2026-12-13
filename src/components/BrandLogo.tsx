@@ -1,61 +1,52 @@
 import React from 'react';
 
-export const AlimentaireSolidaireLogo: React.FC<{ className?: string }> = ({ className = 'h-9' }) => (
+export const HawaDeveloperLogo: React.FC<{ className?: string }> = ({ className = 'h-9' }) => (
   <svg
-    viewBox="0 0 260 110"
+    viewBox="0 0 270 80"
     className={className}
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    aria-label="Alimentaire Solidaire"
+    aria-label="Hawa Developper"
+    role="img"
   >
-    {/* Green S behind A */}
-    <path
-      d="M104 22 C84 14, 62 24, 64 43 C66 60, 97 58, 95 79 C93 97, 61 98, 42 84"
-      stroke="#009400"
-      strokeWidth="12"
-      strokeLinecap="round"
-    />
-    {/* Orange A */}
-    <path
-      d="M16 96 L52 14 L82 96"
-      stroke="#FF9100"
-      strokeWidth="11"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M19 67 L79 56"
-      stroke="#FF9100"
-      strokeWidth="9.5"
-      strokeLinecap="round"
-    />
-    {/* Solidaire & limentaire typography */}
+    {/* Emblem: rounded square with an H and code brackets */}
+    <rect x="2" y="8" width="64" height="64" rx="16" fill="#0F766E" />
+    <rect x="2" y="8" width="64" height="64" rx="16" fill="url(#hdGrad)" />
+    <path d="M22 24 V56 M46 24 V56 M22 40 H46" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" />
+    <path d="M14 33 L8 40 L14 47" stroke="#FCD34D" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M54 33 L60 40 L54 47" stroke="#FCD34D" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+    <defs>
+      <linearGradient id="hdGrad" x1="2" y1="8" x2="66" y2="72" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#14B8A6" />
+        <stop offset="1" stopColor="#075985" />
+      </linearGradient>
+    </defs>
+    {/* Wordmark */}
     <text
-      x="105"
-      y="58"
-      fill="#009400"
+      x="80"
+      y="40"
+      fill="#0F766E"
       fontFamily="Plus Jakarta Sans, Inter, sans-serif"
       fontSize="31"
-      fontWeight="700"
-      fontStyle="italic"
+      fontWeight="800"
     >
-      olidaire
+      Hawa
     </text>
     <text
-      x="95"
-      y="94"
-      fill="#FF9100"
+      x="80"
+      y="64"
+      fill="#F59E0B"
       fontFamily="Plus Jakarta Sans, Inter, sans-serif"
-      fontSize="29"
+      fontSize="22"
       fontWeight="700"
-      fontStyle="italic"
+      letterSpacing="0.5"
     >
-      limentaire
+      Developper
     </text>
   </svg>
 );
 
-export const GizcWaveBadge: React.FC<{ className?: string }> = ({ className = 'w-10 h-10' }) => (
+export const ErosmonWaveBadge: React.FC<{ className?: string }> = ({ className = 'w-10 h-10' }) => (
   <div
     className={`relative flex items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 via-cyan-600 to-sky-800 text-white shadow-lg shadow-cyan-900/20 ${className}`}
   >

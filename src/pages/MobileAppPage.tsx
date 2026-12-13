@@ -15,9 +15,9 @@ import {
   WifiOff,
   Wrench,
 } from 'lucide-react';
-import { useGizc } from '../context/GizcContext';
+import { useErosmon } from '../context/ErosmonContext';
 import { PiquetsDiagram } from '../components/PiquetsDiagram';
-import { EmptyReason, PiquetReading, Releve } from '../types/gizc';
+import { EmptyReason, PiquetReading, Releve } from '../types/erosmon';
 import { canRolePerform, checkVraisemblance } from '../utils/calculations';
 
 const DEFAULT_PIQUETS: PiquetReading[] = [1, 2, 3, 4, 5, 6, 7].map((p) => ({
@@ -37,9 +37,9 @@ export const MobileAppPage: React.FC = () => {
     addEvent,
     addTrace,
     role,
-  } = useGizc();
+  } = useErosmon();
 
-  const [siteId, setSiteId] = useState('diogue');
+  const [siteId, setSiteId] = useState('demo-a');
   const siteEpis = useMemo(
     () => ouvrages.filter((o) => o.siteId === siteId).sort((a, b) => a.rangOuestEst - b.rangOuestEst),
     [ouvrages, siteId]
@@ -111,7 +111,7 @@ export const MobileAppPage: React.FC = () => {
       siteId,
       dateReleve,
       dateSaisie: new Date().toISOString().slice(0, 10),
-      saisiPar: 'M. Sadio (GIZC Terrain Android)',
+      saisiPar: 'M. Démo (EROSMON Terrain Android)',
       statut: isOffline ? 'brouillon' : 'soumis',
       offlineQueued: isOffline,
       mesures: [
@@ -157,7 +157,7 @@ export const MobileAppPage: React.FC = () => {
       date: dateReleve,
       auteur: 'Agent terrain (Android)',
       titre: evTitle,
-      description: evDesc || 'Saisie mobile depuis GIZC Terrain.',
+      description: evDesc || 'Saisie mobile depuis EROSMON Terrain.',
       statut: evKind === 'anomalie' ? 'ouverte' : evStatus,
       photoUrl: photoCompressed ? '/images/epi-permeable.jpg' : undefined,
     });
@@ -176,7 +176,7 @@ export const MobileAppPage: React.FC = () => {
       date: dateReleve,
       label: `Partage OsmAnd (${dateReleve})`,
       color: '#06b6d4',
-      auteur: 'M. Sadio (OsmAnd → GIZC)',
+      auteur: 'M. Démo (OsmAnd → EROSMON)',
       source: 'OsmAnd',
       statut: 'valide',
       coordinates: [
@@ -198,10 +198,10 @@ export const MobileAppPage: React.FC = () => {
               Application Mobile Android (Section 7.3 &amp; 9)
             </span>
             <h1 className="mt-1 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">
-              GIZC Terrain — Mode Hors Connexion
+              EROSMON Terrain — Mode Hors Connexion
             </h1>
             <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              Conçue pour les téléphones Android d&apos;entrée de gamme sur les plages de Casamance : gros boutons en français, schéma visuel des 7 piquets, compression photo automatique et file de synchronisation locale.
+              Conçue pour les téléphones Android d&apos;entrée de gamme sur les plages de Région Sud : gros boutons en français, schéma visuel des 7 piquets, compression photo automatique et file de synchronisation locale.
             </p>
           </div>
 
@@ -299,7 +299,7 @@ export const MobileAppPage: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Smartphone className="w-4 h-4 text-amber-300" />
-                    <span className="font-display text-sm font-bold">GIZC Terrain</span>
+                    <span className="font-display text-sm font-bold">EROSMON Terrain</span>
                   </div>
                   <span
                     className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
@@ -602,7 +602,7 @@ export const MobileAppPage: React.FC = () => {
                         Réception trace depuis OsmAnd
                       </h4>
                       <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-                        Après avoir longé la laisse de mer avec OsmAnd, sélectionnez « Partager → GIZC ». L&apos;application pré-remplit le site et la date du jour.
+                        Après avoir longé la laisse de mer avec OsmAnd, sélectionnez « Partager → EROSMON ». L&apos;application pré-remplit le site et la date du jour.
                       </p>
                     </div>
                     <div className="rounded-xl bg-slate-50 p-3 text-left text-xs space-y-1">
@@ -614,7 +614,7 @@ export const MobileAppPage: React.FC = () => {
                       onClick={handleOsmAndShare}
                       className="flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-600 py-3 text-xs font-bold text-white shadow-md hover:bg-sky-700 cursor-pointer"
                     >
-                      <Upload className="w-4 h-4" /> Simuler « Partager → GIZC »
+                      <Upload className="w-4 h-4" /> Simuler « Partager → EROSMON »
                     </button>
                   </div>
                 )}

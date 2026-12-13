@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle2, ShieldAlert } from 'lucide-react';
-import { useGizc } from '../context/GizcContext';
-import { UserRole } from '../types/gizc';
+import { useErosmon } from '../context/ErosmonContext';
+import { UserRole } from '../types/erosmon';
 
 interface RegistrationModalProps {
   open: boolean;
@@ -10,12 +10,12 @@ interface RegistrationModalProps {
 }
 
 export const RegistrationModal: React.FC<RegistrationModalProps> = ({ open, onClose }) => {
-  const { sites, addRegistration } = useGizc();
+  const { sites, addRegistration } = useErosmon();
   const [nom, setNom] = useState('');
   const [email, setEmail] = useState('');
   const [telephone, setTelephone] = useState('');
   const [organisation, setOrganisation] = useState('');
-  const [siteSouhaite, setSiteSouhaite] = useState(sites[0]?.nom || 'Diogué — Littoral Sud');
+  const [siteSouhaite, setSiteSouhaite] = useState(sites[0]?.nom || 'Plage Azur — Littoral Sud');
   const [roleDemande, setRoleDemande] = useState<UserRole>('observateur');
   const [consent, setConsent] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -68,7 +68,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({ open, onCl
               <div className="py-10 text-center">
                 <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-500" />
                 <h3 className="mt-4 font-display text-xl font-bold text-slate-900">
-                  Demande transmise à Alimentaire-Solidaire
+                  Demande transmise à Hawa Developper
                 </h3>
                 <p className="mt-2 text-sm text-slate-600">
                   Tant que votre compte n&apos;est pas validé par l&apos;administrateur, vous conservez les droits visiteur.
@@ -77,10 +77,10 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({ open, onCl
             ) : (
               <>
                 <h2 className="font-display text-xl font-bold text-slate-900">
-                  Demande d&apos;inscription GIZC
+                  Demande d&apos;inscription EROSMON
                 </h2>
                 <p className="mt-1 text-xs text-slate-500">
-                  Compte individuel validé par Alimentaire-Solidaire (Section 4.2 — aucun compte nominatif élève).
+                  Compte individuel validé par Hawa Developper (Section 4.2 — aucun compte nominatif élève).
                 </p>
 
                 <form onSubmit={handleSubmit} className="mt-4 space-y-3">
@@ -91,7 +91,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({ open, onCl
                         required
                         value={nom}
                         onChange={(e) => setNom(e.target.value)}
-                        placeholder="Ex. M. Sadio"
+                        placeholder="Ex. M. Démo"
                         className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
                       />
                     </div>
@@ -123,7 +123,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({ open, onCl
                       <input
                         value={organisation}
                         onChange={(e) => setOrganisation(e.target.value)}
-                        placeholder="RESILAO, IRD, École..."
+                        placeholder="Projet partenaire, Institut partenaire, École..."
                         className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
                       />
                     </div>

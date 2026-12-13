@@ -14,12 +14,12 @@ import {
   User,
 } from 'lucide-react';
 import { CoastalMap } from '../components/CoastalMap';
-import { useGizc } from '../context/GizcContext';
+import { useErosmon } from '../context/ErosmonContext';
 import { parseGpxString } from '../utils/calculations';
 
 export const MapPage: React.FC = () => {
-  const { sites, ouvrages, releves, traces, addTrace } = useGizc();
-  const [selectedSiteId, setSelectedSiteId] = useState<string>('diogue');
+  const { sites, ouvrages, releves, traces, addTrace } = useErosmon();
+  const [selectedSiteId, setSelectedSiteId] = useState<string>('demo-a');
   const [mapStyle, setMapStyle] = useState<'satellite' | 'osm'>('satellite');
   const [visibleTraceIds, setVisibleTraceIds] = useState<string[]>(
     traces.map((t) => t.id)
@@ -67,7 +67,7 @@ export const MapPage: React.FC = () => {
 
   const handleDownloadSampleGpx = () => {
     const sample = `<?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="OsmAnd GIZC">
+<gpx version="1.1" creator="OsmAnd EROSMON">
   <trk><name>Laisse de mer ${selectedSite.nom}</name><trkseg>
     <trkpt lat="${selectedSite.lat - 0.0004}" lon="${selectedSite.lng - 0.001}"></trkpt>
     <trkpt lat="${selectedSite.lat}" lon="${selectedSite.lng}"></trkpt>

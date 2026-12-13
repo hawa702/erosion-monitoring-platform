@@ -1,5 +1,5 @@
 import * as XLSX from 'xlsx';
-import { Ouvrage, OuvrageMesure, Releve, Site, UserRole } from '../types/gizc';
+import { Ouvrage, OuvrageMesure, Releve, Site, UserRole } from '../types/erosmon';
 
 // Section 5.5 : Hauteur moyenne d'un épi (moyenne des valeurs non vides des 7 piquets)
 export function calcHauteurMoyenneEpi(mesure?: OuvrageMesure): number | null {
@@ -105,7 +105,7 @@ export function parseGpxString(xmlText: string): [number, number][] {
   return coords;
 }
 
-// Export Excel (.xlsx) réel multi-onglets au format cahier des charges (Section 7.7)
+// Export Excel (.xlsx) réel multi-onglets au format standard
 export function exportSiteToExcel(
   site: Site,
   ouvrages: Ouvrage[],
@@ -170,7 +170,7 @@ export function exportSiteToExcel(
     XLSX.utils.book_append_sheet(wb, ws, `Epi ${ov.numero}`.slice(0, 31));
   }
 
-  const filename = `GIZC_${site.id}_${startDate || 'debut'}_${endDate || 'actuel'}.xlsx`;
+  const filename = `EROSMON_${site.id}_${startDate || 'debut'}_${endDate || 'actuel'}.xlsx`;
   XLSX.writeFile(wb, filename);
 }
 
@@ -236,7 +236,7 @@ export function exportSiteToCsv(
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `GIZC_${site.id}_donnees_brutes.csv`;
+  a.download = `EROSMON_${site.id}_donnees_brutes.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }

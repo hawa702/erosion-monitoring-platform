@@ -16,7 +16,7 @@ import {
   TrendingUp,
   Waves,
 } from 'lucide-react';
-import { useGizc } from '../context/GizcContext';
+import { useErosmon } from '../context/ErosmonContext';
 import { calcHauteurMoyenneSite } from '../utils/calculations';
 
 const AnimatedCounter: React.FC<{ target: number; suffix?: string; prefix?: string }> = ({
@@ -60,7 +60,7 @@ const RESULT_BADGE: Record<string, { label: string; cls: string }> = {
 };
 
 export const HomePage: React.FC = () => {
-  const { sites, ouvrages, releves } = useGizc();
+  const { sites, ouvrages, releves } = useErosmon();
   const [filter, setFilter] = useState<'all' | 'reussite' | 'intervention' | 'sensible'>('all');
 
   const filteredSites = sites.filter((s) => {
@@ -78,7 +78,7 @@ export const HomePage: React.FC = () => {
         <div className="absolute inset-0">
           <img
             src="/images/hero-coastline.jpg"
-            alt="Littoral de Casamance protégé par des épis perméables"
+            alt="Littoral protégé par des épis perméables"
             className="h-full w-full object-cover opacity-50 scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-sky-950/80 to-teal-950/50" />
@@ -95,7 +95,7 @@ export const HomePage: React.FC = () => {
             >
               <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/15 px-3.5 py-1.5 text-xs font-semibold text-teal-200 backdrop-blur-md">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                <span>Alimentaire-Solidaire • RESILAO • Réseau Littoral Guinée-Bissau → Gambie</span>
+                <span>Hawa Developper • Solution clé en main de suivi du littoral</span>
               </div>
 
               <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-[3.35rem] leading-[1.08]">
@@ -106,7 +106,7 @@ export const HomePage: React.FC = () => {
               </h1>
 
               <p className="max-w-2xl text-base text-slate-200/90 sm:text-lg leading-relaxed">
-                GIZC centralise le suivi des <strong>épis perméables</strong> et des{' '}
+                EROSMON centralise le suivi des <strong>épis perméables</strong> et des{' '}
                 <strong>sites côtiers sensibles</strong> : protocole des 7 piquets hors-connexion,
                 traces OsmAnd <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">.gpx</code>,
                 validation scientifique tracée et données ouvertes pour les partenaires.
@@ -126,12 +126,12 @@ export const HomePage: React.FC = () => {
                   className="inline-flex items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-md hover:bg-white/20 transition-all"
                 >
                   <Smartphone className="w-4 h-4 text-amber-300" />
-                  <span>Tester GIZC Terrain (Mobile)</span>
+                  <span>Tester EROSMON Terrain (Mobile)</span>
                 </Link>
               </div>
             </motion.div>
 
-            {/* Right Glassmorphic Live Diogué Card */}
+            {/* Right Glassmorphic Live Plage Azur Card */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -142,10 +142,10 @@ export const HomePage: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
-                      Résultats pilotes 2018–2026
+                      Résultats de démonstration
                     </span>
                     <h2 className="font-display text-xl font-bold text-white">
-                      Site de Diogué (Casamance)
+                      Site de Plage Azur (démo)
                     </h2>
                   </div>
                   <span className="rounded-xl bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300 ring-1 ring-emerald-400/30">
@@ -185,10 +185,10 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 <Link
-                  to="/sites/diogue"
+                  to="/sites/demo-a"
                   className="flex items-center justify-between rounded-2xl bg-white/10 px-4 py-3 text-xs font-semibold text-white hover:bg-white/15 transition-colors"
                 >
-                  <span>Voir la fiche complète, les 4 graphiques &amp; l&apos;export Excel de Diogué</span>
+                  <span>Voir la fiche complète, les 4 graphiques &amp; l&apos;export Excel de Plage Azur</span>
                   <ArrowRight className="w-4 h-4 text-teal-300" />
                 </Link>
               </div>
@@ -208,7 +208,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Visual Story: Comment fonctionne GIZC */}
+      {/* Visual Story: Comment fonctionne EROSMON */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -243,7 +243,7 @@ export const HomePage: React.FC = () => {
             {
               step: '03',
               title: 'Validation tracée & Cartographie drone',
-              desc: 'Contrôle automatique de vraisemblance (±100 cm / écart > 40 cm), audit complet des corrections, frise météo IRD et exports Excel multi-onglets.',
+              desc: 'Contrôle automatique de vraisemblance (±100 cm / écart > 40 cm), audit complet des corrections, frise météo et exports Excel multi-onglets.',
               img: '/images/drone-diogue.jpg',
               icon: ShieldCheck,
             },
@@ -287,7 +287,7 @@ export const HomePage: React.FC = () => {
         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-teal-600">
-              Réseau Guinée-Bissau à Gambie &amp; Petite Côte
+              Réseau de sites côtiers
             </span>
             <h2 className="mt-1 font-display text-2xl font-extrabold text-slate-900">
               Sites suivis ({filteredSites.length})
@@ -401,13 +401,13 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-3">
             <div className="md:col-span-2 space-y-2">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
-                <Award className="w-4 h-4" /> Partenariat Alimentaire-Solidaire • RESILAO • IRD • UNESCO Sandwatch
+                <Award className="w-4 h-4" /> Édité par Hawa Developper
               </div>
               <h3 className="font-display text-2xl font-bold">
-                Prêt pour la démonstration SIG et le déploiement Casamance
+                Prêt pour la démonstration SIG et le déploiement sur votre littoral
               </h3>
               <p className="text-sm text-slate-200/85">
-                Plateforme ouverte sous licence libre avec citation des auteurs. Connectez vos écoles référentes, vos agents d&apos;entretien et vos scientifiques sur un outil unifié.
+                Plateforme clé en main, entièrement personnalisable. Connectez vos écoles référentes, vos agents d&apos;entretien et vos scientifiques sur un outil unifié.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 md:justify-end">

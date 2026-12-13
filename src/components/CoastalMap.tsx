@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
-import { CoastlineTrace, Ouvrage, Site } from '../types/gizc';
+import { CoastlineTrace, Ouvrage, Site } from '../types/erosmon';
 
 interface CoastalMapProps {
   sites: Site[];
@@ -71,8 +71,8 @@ export const CoastalMap: React.FC<CoastalMapProps> = ({
 
     const attribution =
       mapStyle === 'satellite'
-        ? 'Imagerie Esri World Imagery • GIZC Casamance'
-        : '© OpenStreetMap contributors • GIZC';
+        ? 'Imagerie Esri World Imagery • EROSMON'
+        : '© OpenStreetMap contributors • EROSMON';
 
     tileLayerRef.current = L.tileLayer(url, { attribution, maxZoom: 19 }).addTo(map);
   }, [mapStyle]);
@@ -106,7 +106,7 @@ export const CoastalMap: React.FC<CoastalMapProps> = ({
 
       const icon = L.divIcon({
         html: markerHtml,
-        className: 'gizc-site-marker',
+        className: 'erosmon-site-marker',
         iconSize: [24, 24],
         iconAnchor: [12, 12],
       });
@@ -137,7 +137,7 @@ export const CoastalMap: React.FC<CoastalMapProps> = ({
     for (const epi of filteredEpis) {
       const epiIcon = L.divIcon({
         html: `<div style="background:#0f172a;color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:9999px;border:1.5px solid #fbbf24;box-shadow:0 2px 6px rgba(0,0,0,0.3);white-space:nowrap;">Épi ${epi.numero}</div>`,
-        className: 'gizc-epi-badge',
+        className: 'erosmon-epi-badge',
         iconSize: [44, 20],
         iconAnchor: [22, 10],
       });

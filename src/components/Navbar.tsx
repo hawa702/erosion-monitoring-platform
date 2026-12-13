@@ -16,14 +16,14 @@ import {
   X,
   RotateCcw,
 } from 'lucide-react';
-import { AlimentaireSolidaireLogo, GizcWaveBadge } from './BrandLogo';
+import { HawaDeveloperLogo, ErosmonWaveBadge } from './BrandLogo';
 import { ROLES_META } from '../data/seedData';
-import { useGizc } from '../context/GizcContext';
-import { UserRole } from '../types/gizc';
+import { useErosmon } from '../context/ErosmonContext';
+import { UserRole } from '../types/erosmon';
 
 export const Navbar: React.FC<{ onOpenRegister: () => void }> = ({ onOpenRegister }) => {
   const { role, setRole, isOffline, setIsOffline, notifications, markNotificationsRead, releves, resetDemoData } =
-    useGizc();
+    useErosmon();
   const location = useLocation();
   const [notifOpen, setNotifOpen] = useState(false);
   const [roleOpen, setRoleOpen] = useState(false);
@@ -52,14 +52,14 @@ export const Navbar: React.FC<{ onOpenRegister: () => void }> = ({ onOpenRegiste
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         {/* Brand */}
         <Link to="/" className="flex items-center gap-3 group shrink-0">
-          <GizcWaveBadge className="w-10 h-10 transition-transform duration-300 group-hover:scale-105" />
+          <ErosmonWaveBadge className="w-10 h-10 transition-transform duration-300 group-hover:scale-105" />
           <div className="leading-tight">
             <div className="flex items-center gap-2">
               <span className="font-display text-lg font-extrabold tracking-tight text-slate-900">
-                GIZC
+                EROSMON
               </span>
               <span className="hidden rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-teal-700 ring-1 ring-teal-200 sm:inline-block">
-                V2 Casamance &amp; Littoral
+                V2 Littoral
               </span>
             </div>
             <p className="text-[11px] text-slate-500 hidden sm:block">
@@ -191,7 +191,7 @@ export const Navbar: React.FC<{ onOpenRegister: () => void }> = ({ onOpenRegiste
                     >
                       <RotateCcw className="w-3 h-3" /> Réinitialiser démo
                     </button>
-                    <span className="text-[10px] text-slate-400">RESILAO / AS</span>
+                    <span className="text-[10px] text-slate-400">Hawa Developper</span>
                   </div>
                 </motion.div>
               )}
@@ -247,7 +247,7 @@ export const Navbar: React.FC<{ onOpenRegister: () => void }> = ({ onOpenRegiste
           </div>
 
           <div className="hidden xl:block pl-1 border-l border-slate-200">
-            <AlimentaireSolidaireLogo className="h-8 w-auto" />
+            <HawaDeveloperLogo className="h-8 w-auto" />
           </div>
 
           {/* Mobile Hamburger */}

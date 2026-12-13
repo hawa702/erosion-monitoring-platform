@@ -21,7 +21,7 @@ import {
   Site,
   UserRole,
   WeatherPoint,
-} from '../types/gizc';
+} from '../types/erosmon';
 
 export interface AppNotification {
   id: string;
@@ -32,7 +32,7 @@ export interface AppNotification {
   read: boolean;
 }
 
-interface GizcContextValue {
+interface ErosmonContextValue {
   role: UserRole;
   setRole: (r: UserRole) => void;
   isOffline: boolean;
@@ -73,11 +73,11 @@ interface GizcContextValue {
   resetDemoData: () => void;
 }
 
-const STORAGE_KEY = 'gizc_platform_state_v2';
+const STORAGE_KEY = 'erosmon_platform_state_v2';
 
-const GizcContext = createContext<GizcContextValue | null>(null);
+const ErosmonContext = createContext<ErosmonContextValue | null>(null);
 
-export const GizcProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const ErosmonProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [role, setRole] = useState<UserRole>('valideur');
   const [isOffline, setIsOffline] = useState(false);
 
@@ -108,7 +108,7 @@ export const GizcProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [notifications, setNotifications] = useState<AppNotification[]>([
     {
       id: 'notif-1',
-      title: 'Relevé Diogué en attente de validation',
+      title: 'Relevé Plage Azur en attente de validation',
       message: 'Le relevé du 05/12/2026 comporte une alerte de vraisemblance (+47 cm sur Épi n° 4) et 1 piquet disparu.',
       type: 'warning',
       date: '2026-12-06',
@@ -117,7 +117,7 @@ export const GizcProvider: React.FC<{ children: React.ReactNode }> = ({ children
     {
       id: 'notif-2',
       title: '2 inscriptions à valider',
-      message: 'Dr. Oumar Kane (IRD) et Sébastien Mendy (École Gnikine) attendent la validation admin.',
+      message: 'Chercheur Démo (Institut de recherche démo) et Instituteur Démo (École Pointe Corail) attendent la validation admin.',
       type: 'info',
       date: '2026-12-08',
       read: false,
@@ -316,7 +316,7 @@ export const GizcProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const reportForumMessage = (id: string) => {
     setForum((prev) => prev.map((m) => (m.id === id ? { ...m, signale: true } : m)));
-    pushNotification('Message signalé', 'Transmis à la modération Alimentaire-Solidaire.', 'warning');
+    pushNotification('Message signalé', 'Transmis à la modération Hawa Developper.', 'warning');
   };
 
   const addRegistration = (req: Omit<RegistrationRequest, 'id' | 'dateDemande' | 'statut'>) => {
@@ -331,7 +331,7 @@ export const GizcProvider: React.FC<{ children: React.ReactNode }> = ({ children
     ]);
     pushNotification(
       'Demande d’inscription envoyée',
-      `Votre compte (${req.nom}) est en attente de validation par Alimentaire-Solidaire.`,
+      `Votre compte (${req.nom}) est en attente de validation par Hawa Developper.`,
       'info'
     );
   };
@@ -366,7 +366,7 @@ export const GizcProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <GizcContext.Provider
+    <ErosmonContext.Provider
       value={{
         role,
         setRole,
@@ -402,12 +402,12 @@ export const GizcProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }}
     >
       {children}
-    </GizcContext.Provider>
+    </ErosmonContext.Provider>
   );
 };
 
-export function useGizc() {
-  const ctx = useContext(GizcContext);
-  if (!ctx) throw new Error('useGizc must be used within GizcProvider');
+export function useErosmon() {
+  const ctx = useContext(ErosmonContext);
+  if (!ctx) throw new Error('useErosmon must be used within ErosmonProvider');
   return ctx;
 }
